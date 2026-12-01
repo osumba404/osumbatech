@@ -1,6 +1,40 @@
 /* OsumbaWiki — Wikipedia Vector layout · Cambria · plain colours */
 
+/* Default: true black */
 :root {
+    color-scheme: dark;
+    --wiki-bg: #000000;
+    --wiki-bg-subtle: #0a0a0a;
+    --wiki-content-bg: #000000;
+    --wiki-text: #f5f5f5;
+    --wiki-text-muted: #b0b0b0;
+    --wiki-link: #6eb4ff;
+    --wiki-link-hover: #9dcbff;
+    --wiki-link-visited: #c9a8ff;
+    --wiki-border: #333333;
+    --wiki-border-light: #222222;
+    --wiki-infobox-header: #111111;
+    --wiki-toc-bg: #0a0a0a;
+    --wiki-accent-gold: #ffcc33;
+    --wiki-ambox-bg: #1a1508;
+    --wiki-table-header: #111111;
+    --wiki-table-stripe: #0a0a0a;
+    --wiki-table-hover: #141414;
+    --wiki-search-btn: #111111;
+    --wiki-search-btn-hover: #1a1a1a;
+    --wiki-indicator-featured-bg: #1a1508;
+    --wiki-indicator-featured-border: #ac6600;
+    --wiki-indicator-featured-text: #ffcc33;
+    --wiki-overlay: rgba(0, 0, 0, 0.82);
+    --wiki-sidebar-width: 11.5em;
+    --wiki-content-max: 960px;
+    --wiki-font: Cambria, Georgia, 'Times New Roman', Times, serif;
+    --wiki-header-height: 3.125rem;
+    --wiki-transition: 0.15s ease;
+}
+
+[data-theme="light"] {
+    color-scheme: light;
     --wiki-bg: #f6f6f6;
     --wiki-bg-subtle: #eaecf0;
     --wiki-content-bg: #ffffff;
@@ -24,37 +58,6 @@
     --wiki-indicator-featured-border: #fc3;
     --wiki-indicator-featured-text: #614417;
     --wiki-overlay: rgba(0, 0, 0, 0.45);
-    --wiki-sidebar-width: 11.5em;
-    --wiki-content-max: 960px;
-    --wiki-font: Cambria, Georgia, 'Times New Roman', Times, serif;
-    --wiki-header-height: 3.125rem;
-    --wiki-transition: 0.15s ease;
-}
-
-[data-theme="dark"] {
-    --wiki-bg: #101418;
-    --wiki-bg-subtle: #202122;
-    --wiki-content-bg: #27292d;
-    --wiki-text: #eaecf0;
-    --wiki-text-muted: #a2a9b1;
-    --wiki-link: #69a8ff;
-    --wiki-link-hover: #8ab4f8;
-    --wiki-link-visited: #c59dff;
-    --wiki-border: #54595d;
-    --wiki-border-light: #43464a;
-    --wiki-infobox-header: #2a4b7c;
-    --wiki-toc-bg: #202122;
-    --wiki-accent-gold: #ffcc33;
-    --wiki-ambox-bg: #3d3520;
-    --wiki-table-header: #34373a;
-    --wiki-table-stripe: #2e3135;
-    --wiki-table-hover: #34373a;
-    --wiki-search-btn: #34373a;
-    --wiki-search-btn-hover: #43464a;
-    --wiki-indicator-featured-bg: #3d3520;
-    --wiki-indicator-featured-border: #ac6600;
-    --wiki-indicator-featured-text: #ffcc33;
-    --wiki-overlay: rgba(0, 0, 0, 0.65);
 }
 
 *, *::before, *::after {
@@ -207,11 +210,11 @@ ul, ol { margin-left: 1.6em; }
     background: var(--wiki-bg-subtle);
 }
 
-.mw-theme-toggle .icon-sun { display: none; }
-.mw-theme-toggle .icon-moon { display: inline-block; }
+.mw-theme-toggle .icon-sun { display: inline-block; }
+.mw-theme-toggle .icon-moon { display: none; }
 
-[data-theme="dark"] .mw-theme-toggle .icon-sun { display: inline-block; }
-[data-theme="dark"] .mw-theme-toggle .icon-moon { display: none; }
+[data-theme="light"] .mw-theme-toggle .icon-sun { display: none; }
+[data-theme="light"] .mw-theme-toggle .icon-moon { display: inline-block; }
 
 .mw-header-search-row {
     max-width: calc(var(--wiki-content-max) + var(--wiki-sidebar-width) + 4em);
@@ -325,13 +328,22 @@ ul, ol { margin-left: 1.6em; }
     opacity: 0.85;
 }
 
-[data-theme="dark"] .mw-logo-icon circle {
+.mw-logo-icon circle {
     fill: var(--wiki-content-bg);
     stroke: var(--wiki-border);
 }
 
-[data-theme="dark"] .mw-logo-icon text {
+.mw-logo-icon text {
     fill: var(--wiki-link);
+}
+
+[data-theme="light"] .mw-logo-icon circle {
+    fill: #ffffff;
+    stroke: #a2a9b1;
+}
+
+[data-theme="light"] .mw-logo-icon text {
+    fill: #0645ad;
 }
 
 /* ── Main article ── */
